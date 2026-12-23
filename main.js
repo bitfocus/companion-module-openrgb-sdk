@@ -36,9 +36,7 @@ class OpenRGBInstance extends InstanceBase {
 		this.log('debug', 'destroy')
 
 		if (this.client) {
-			await this.client.disconnect().catch((e) => {
-				// Ignore
-			})
+			this.client.disconnect()
 			delete this.client
 		}
 	}
@@ -51,9 +49,7 @@ class OpenRGBInstance extends InstanceBase {
 			this.startStopPolling(false)
 			this.updateStatus(InstanceStatus.Disconnected)
 
-			this.client.disconnect().catch((e) => {
-				// Ignore
-			})
+			this.client.disconnect()
 			delete this.client
 		}
 
